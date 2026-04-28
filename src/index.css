@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary-50: oklch(0.962 0.02 172.69);
+    --color-primary-100: oklch(0.916 0.047 172.94);
+    --color-primary-200: oklch(0.838 0.05 173.61);
+    --color-primary-300: oklch(0.762.047 171.59);
+    --color-primary-400: oklch(0.693 0.042 173.84);
+    --color-primary-500: oklch(0.617 0.037 172.66);
+    --color-primary-600: oklch(0.539 0.033 171.82);
+    --color-primary-700: oklch(0.462 0.028 172.66);
+    --color-primary-800: oklch(0.35 0.02 175.79);
+    --color-primary-900: oklch(0.249 0.016 168.6);
+    --color-primary-950: oklch(0.187 0.012 166.98);
+
+    --color-accent-50: oklch(0.983 0.02 87.48);
+    --color-accent-100: oklch(0.975 0.029 87.52);
+    --color-accent-200: oklch(0.941 0.076 90.19);
+    --color-accent-300: oklch(0.913 0.12 91.82);
+    --color-accent-400: oklch(0.887 0.178 94.9);
+    --color-accent-500: oklch(0.859 0.174 95.21);
+    --color-accent-600: oklch(0.715 0.145 95.32);
+    --color-accent-700: oklch(0.568 0.115 94.95);
+    --color-accent-800: oklch(0.423 0.086 95.86);
+    --color-accent-900: oklch(0.284 0.057 94.38);
+    --color-accent-950: oklch(0.206 0.042 96.38);
+
+    --font-primary: "Outfit", sans-serif;
+    --font-display: "Tanker", sans-serif;
+}
+
+@font-face {
+    font-family: "Outfit";
+    src: url("./assets/fonts/Outfit/Outfit-VariableFont_wght.woff2")
+        format("woff2");
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: "Author";
+    src:
+        url("./assets/fonts/Author/Author-Light.woff2") format("woff2"),
+        url("./assets/fonts/Author/Author-LightItalic.woff2") format("woff2");
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: "Author";
+    src:
+        url("./assets/fonts/Author/Author-Regular.woff2") format("woff2"),
+        url("./assets/fonts/Author/Author-Italic.woff2") format("woff2");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Author";
+    src:
+        url("./assets/fonts/Author/Author-Medium.woff2") format("woff2"),
+        url("./assets/fonts/Author/Author-MediumItalic.woff2") format("woff2");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Author";
+    src:
+        url("./assets/fonts/Author/Author-Semibold.woff2") format("woff2"),
+        url("./assets/fonts/Author/Author-SemiboldItalic.woff2") format("woff2");
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: "Author";
+    src:
+        url("./assets/fonts/Author/Author-Bold.woff2") format("woff2"),
+        url("./assets/fonts/Author/Author-BoldItalic.woff2") format("woff2");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Tanker";
+    src: url("./assets/fonts/Tanker/Tanker-Regular.woff2") format("woff2");
+    font-weight: 400;
+}
+
+.btn-carousel {
+    @apply absolute top-1/2 -translate-y-1/2 z-10 bg-primary-500 text-black font-bold px-4 py-2 rounded-full shadow-md opacity-90 hover:opacity-100 cursor-pointer;
+}
+
+@keyframes fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+::view-transition-group(root) {
+    animation-duration: 0.3s;
+    animation-timing-function: ease-in-out;
+}
+
+::view-transition-new(root) {
+    animation-name: fade-in;
+}
+
+::view-transition-old(root) {
+    animation-name: fade-out;
+}
+
+@media (min-width: 1024px) {
+    .max-w-content {
+        max-width: 1400px;
+    }
+}
